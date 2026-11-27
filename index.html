@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de Oportunidades na Tecnologia </title>
+  <meta name="description" content="Guia gratuito de comunidades, bootcamps, faculdades, bolsas e cursos gratuitos na área de tecnologia para estudantes." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Configuração Tailwind personalizada -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              purpleDark: '#4C1D95',
+              purple: '#6D28D9',
+              lilacLight: '#F5F3FF',
+              lilac: '#EDE9FE',
+              pink: '#EC4899',
+              pinkDark: '#DB2777',
+              blue: '#0284C7',
+              blueVibrant: '#2563EB',
+              yellow: '#FACC15',
+              yellowDark: '#EAB308',
+            }
+          },
+          boxShadow: {
+            'card': '0 10px 30px -5px rgba(76, 29, 149, 0.08), 0 4px 12px -2px rgba(76, 29, 149, 0.04)',
+            'card-hover': '0 20px 35px -8px rgba(109, 40, 217, 0.16), 0 8px 16px -4px rgba(236, 72, 153, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos complementares para fluidez, acessibilidade e animações suaves */
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1E1B4B;
+      background-color: #FAF9FF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .card-rounded {
+      border-radius: 22px;
+    }
+
+    .hero-gradient {
+      background: radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.14) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(2, 132, 199, 0.15) 0%, transparent 45%),
+                  linear-gradient(180deg, #F5F3FF 0%, #FFFFFF 100%);
+    }
+
+    .final-banner-gradient {
+      background: radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.35) 0%, transparent 50%),
+                  radial-gradient(circle at 15% 80%, rgba(37, 99, 235, 0.35) 0%, transparent 50%),
+                  linear-gradient(135deg, #3B0764 0%, #4C1D95 55%, #6D28D9 100%);
+    }
+
+    /* Animação flutuante sutil nos badges do Hero */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float-1 { animation: floatSlow 4.5s ease-in-out infinite; }
+    .animate-float-2 { animation: floatSlow 5.2s ease-in-out 1s infinite; }
+    .animate-float-3 { animation: floatSlow 4.8s ease-in-out 2s infinite; }
+
+    /* Foco visível para acessibilidade via teclado */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #FACC15;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-yellow selection:text-brand-purpleDark">
+
+  <!-- Link de pular para o conteúdo (Acessibilidade) -->
+  <a href="#conteudo-principal" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-brand-yellow focus:text-brand-purpleDark focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl focus:shadow-lg">
+    Pular para o conteúdo principal
+  </a>
+
+  <!-- CABEÇALHO / BARRA DE NAVEGAÇÃO FIXA -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-purple-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo / Marca -->
+        <a href="#topo" class="flex items-center gap-3 group" aria-label="Início - Guia Tech">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-purple via-brand-pink to-brand-blue flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-lg sm:text-xl text-brand-purpleDark block leading-tight">
+              Guia Tech <span class="text-brand-pinkDark">Estudantes</span>
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-600 block">Oportunidades na Tecnologia</span>
+          </div>
+        </a>
+
+        <!-- Links de Navegação Desktop -->
+        <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <a href="#comunidades" class="px-3.5 py-2 rounded-xl text-base font-semibold text-slate-700 hover:text-brand-purple hover:bg-brand-lilac transition-colors">
+            Comunidades
+          </a>
+          <a href="#bootcamps" class="px-3.5 py-2 rounded-xl text-base font-semibold text-slate-700 hover:text-brand-purple hover:bg-brand-lilac transition-colors">
+            Bootcamps
+          </a>
+          <a href="#ensino-superior" class="px-3.5 py-2 rounded-xl text-base font-semibold text-slate-700 hover:text-brand-purple hover:bg-brand-lilac transition-colors">
+            Ensino Superior
+          </a>
+          <a href="#cursos-gratuitos" class="px-3.5 py-2 rounded-xl text-base font-semibold text-slate-700 hover:text-brand-purple hover:bg-brand-lilac transition-colors">
+            Cursos Gratuitos
+          </a>
+          <a href="#dicas" class="px-3.5 py-2 rounded-xl text-base font-semibold text-slate-700 hover:text-brand-purple hover:bg-brand-lilac transition-colors">
+            Dicas
+          </a>
+        </nav>
+
+        <!-- Ações à direita: Menu Mobile -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Botão Menu Mobile -->
+          <button
+            id="btn-menu-mobile"
+            type="button"
+            class="lg:hidden p-2.5 rounded-xl text-brand-purpleDark bg-brand-lilac hover:bg-purple-200 transition-colors cursor-pointer"
+            aria-expanded="false"
+            aria-controls="menu-mobile"
+            aria-label="Abrir menu de navegação"
+          >
+            <i data-lucide="menu" id="icon-menu-open" class="w-6 h-6"></i>
+            <i data-lucide="x" id="icon-menu-close" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <nav id="menu-mobile" aria-label="Menu mobile" class="hidden lg:hidden bg-white border-t border-purple-100 px-4 pt-3 pb-5 shadow-lg">
+      <div class="flex flex-col space-y-2">
+        <a href="#comunidades" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-brand-lilac hover:text-brand-purple">
+          1. Comunidades para Mulheres
+        </a>
+        <a href="#bootcamps" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-brand-lilac hover:text-brand-purple">
+          2. Bootcamps e Formação
+        </a>
+        <a href="#ensino-superior" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-brand-lilac hover:text-brand-purple">
+          3. Faculdades e Ensino Superior
+        </a>
+        <a href="#cursos-gratuitos" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-brand-lilac hover:text-brand-purple">
+          4. Cursos Gratuitos e Bolsas
+        </a>
+        <a href="#dicas" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-brand-lilac hover:text-brand-purple">
+          5. Dicas para Aproveitar
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="topo" class="hero-gradient pt-8 pb-16 sm:pt-12 sm:pb-24 border-b border-purple-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Chamada de destaque no topo do Hero (Pill/Banner Amarelo) -->
+      <div class="flex justify-center lg:justify-start mb-8">
+        <a
+          href="#comunidades"
+          class="group inline-flex flex-wrap items-center justify-center sm:justify-start gap-2.5 bg-brand-yellow hover:bg-brand-yellowDark text-brand-purpleDark font-bold text-base px-5 py-3 rounded-2xl shadow-md hover:shadow-lg transition-all"
+        >
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-purpleDark text-brand-yellow">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+          </span>
+          <span>Não sabe por onde começar? Comece por uma comunidade!</span>
+          <i data-lucide="arrow-down-right" class="w-5 h-5 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Coluna de Texto Principal -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 text-brand-purpleDark font-semibold text-sm sm:text-base mb-5">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-brand-pinkDark"></i>
+            <span>Guia Gratuito para Estudantes</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] text-brand-purpleDark tracking-tight leading-[1.12] mb-6">
+            SEU FUTURO NA <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple via-brand-pinkDark to-brand-blueVibrant">TECNOLOGIA</span> COMEÇA AQUI!
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-700 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+            "Você não precisa conhecer todos os caminhos para começar. Precisa conhecer as oportunidades e dar o primeiro passo."
+          </p>
+
+          <!-- Botões de Ação do Hero -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a
+              href="#comunidades"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-brand-purple to-brand-pinkDark hover:from-brand-purpleDark hover:to-brand-pink text-white font-bold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all"
+            >
+              <span>Explorar Oportunidades</span>
+              <i data-lucide="arrow-down" class="w-5 h-5"></i>
+            </a>
+            <a
+              href="#dicas"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-brand-lilac text-brand-purpleDark border-2 border-purple-200 font-bold text-base sm:text-lg px-7 py-4 rounded-2xl transition-colors"
+            >
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-blue"></i>
+              <span>Checklist de Carreira</span>
+            </a>
+          </div>
+
+          <!-- Mini indicadores de categorias -->
+          <div class="mt-10 pt-6 border-t border-purple-200/70 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-left">
+            <div>
+              <p class="font-display font-extrabold text-2xl text-brand-purple">5</p>
+              <p class="text-sm sm:text-base text-slate-600 font-medium">Comunidades</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl text-brand-pinkDark">9</p>
+              <p class="text-sm sm:text-base text-slate-600 font-medium">Bootcamps</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl text-brand-blue">100%</p>
+              <p class="text-sm sm:text-base text-slate-600 font-medium">Links Oficiais</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Visual: Jovens Estudantes + Badges Flutuantes Tech -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Moldura decorativa atrás da imagem -->
+            <div class="absolute -inset-3 bg-gradient-to-tr from-brand-purple via-brand-pink to-brand-yellow rounded-[28px] opacity-25 blur-lg"></div>
+            
+            <!-- Container da Imagem Principal com Fallback SVG Rico -->
+            <div class="relative bg-white p-3 rounded-[26px] shadow-card border border-purple-100 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+                alt="Jovens estudantes sorrindo e colaborando com notebooks enquanto aprendem tecnologia"
+                class="w-full h-72 sm:h-80 lg:h-96 object-cover rounded-[20px]"
+                onerror="this.style.display='none'; document.getElementById('hero-svg-fallback').classList.remove('hidden');"
+              />
+
+              <!-- Fallback SVG Ilustrativo caso a rede bloqueie imagens externas -->
+              <div id="hero-svg-fallback" class="hidden w-full h-72 sm:h-80 lg:h-96 rounded-[20px] bg-gradient-to-br from-brand-purpleDark via-brand-purple to-brand-blueVibrant flex flex-col items-center justify-center p-6 text-white text-center">
+                <svg class="w-40 h-40 mb-4" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="100" cy="100" r="88" fill="white" fill-opacity="0.1"/>
+                  <rect x="42" y="55" width="116" height="76" rx="12" fill="#1E1B4B" stroke="#FACC15" stroke-width="4"/>
+                  <path d="M68 85L55 95L68 105" stroke="#EC4899" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M132 85L145 95L132 105" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M106 80L94 110" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
+                  <rect x="28" y="135" width="144" height="12" rx="6" fill="#EDE9FE"/>
+                </svg>
+                <p class="font-display font-bold text-xl">Comunidade, Código e Futuro</p>
+                <p class="text-base text-purple-100 mt-1">Conectando estudantes ao universo tech</p>
+              </div>
+            </div>
+
+            <!-- Badges Flutuantes de Áreas Tech -->
+            <div class="animate-float-1 hidden sm:flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl shadow-lg border border-purple-100 absolute -top-4 -left-4">
+              <span class="w-8 h-8 rounded-xl bg-purple-100 text-brand-purple flex items-center justify-center">
+                <i data-lucide="code-2" class="w-5 h-5"></i>
+              </span>
+              <span class="font-bold text-sm text-slate-800">Programação & Cloud</span>
+            </div>
+
+            <div class="animate-float-2 hidden sm:flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl shadow-lg border border-pink-100 absolute top-1/2 -right-4">
+              <span class="w-8 h-8 rounded-xl bg-pink-100 text-brand-pinkDark flex items-center justify-center">
+                <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+              </span>
+              <span class="font-bold text-sm text-slate-800">Inteligência Artificial</span>
+            </div>
+
+            <div class="animate-float-3 flex items-center gap-2 bg-brand-purpleDark text-white px-4 py-2.5 rounded-2xl shadow-lg border border-purple-700 absolute -bottom-4 left-4 sm:left-8">
+              <span class="w-8 h-8 rounded-xl bg-brand-yellow text-brand-purpleDark flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </span>
+              <span class="font-bold text-sm">Dados & Cibersegurança</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="conteudo-principal">
+
+    <!-- =========================================================
+         SEÇÃO 1 — COMUNIDADES PARA MULHERES NA TECNOLOGIA
+         ========================================================= -->
+    <section id="comunidades" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
+      <div class="max-w-3xl mb-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 text-brand-pinkDark font-bold text-sm sm:text-base mb-4">
+          <i data-lucide="users" class="w-5 h-5"></i>
+          <span>SEÇÃO 1 • REDE DE APOIO</span>
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-purpleDark mb-4">
+          Comunidades para mulheres na tecnologia
+        </h2>
+        <p class="text-lg text-slate-700 leading-relaxed">
+          Espaços de acolhimento, aprendizado, networking, mentorias e oportunidades para mulheres que desejam ingressar ou crescer na área.
+        </p>
+      </div>
+
+      <!-- Filtro Interativo por Área -->
+      <div class="mb-8" role="region" aria-label="Filtrar comunidades por área de interesse">
+        <p class="text-sm font-semibold text-slate-600 mb-3">Filtrar por área de interesse:</p>
+        <div class="flex flex-wrap gap-2.5" id="filtros-comunidades">
+          <button type="button" data-filter="todas" class="filter-btn active px-4 py-2.5 rounded-xl font-semibold text-base bg-brand-purple text-white shadow-sm transition-all cursor-pointer">
+            Todas (5)
+          </button>
+          <button type="button" data-filter="programacao" class="filter-btn px-4 py-2.5 rounded-xl font-semibold text-base bg-white text-slate-700 border border-purple-200 hover:bg-brand-lilac transition-all cursor-pointer">
+            Programação & Cloud
+          </button>
+          <button type="button" data-filter="ia" class="filter-btn px-4 py-2.5 rounded-xl font-semibold text-base bg-white text-slate-700 border border-purple-200 hover:bg-brand-lilac transition-all cursor-pointer">
+            Inteligência Artificial
+          </button>
+          <button type="button" data-filter="dados" class="filter-btn px-4 py-2.5 rounded-xl font-semibold text-base bg-white text-slate-700 border border-purple-200 hover:bg-brand-lilac transition-all cursor-pointer">
+            Dados
+          </button>
+          <button type="button" data-filter="seguranca" class="filter-btn px-4 py-2.5 rounded-xl font-semibold text-base bg-white text-slate-700 border border-purple-200 hover:bg-brand-lilac transition-all cursor-pointer">
+            Cibersegurança
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de Cards das Comunidades -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="grid-comunidades">
+        
+        <!-- Card 1: WoMakersCode -->
+        <article data-tags="programacao ia dados" class="comunidade-card card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-purple to-brand-pink text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="cloud-cog" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-brand-purpleDark font-semibold text-sm">
+                Dev • IA • Cloud
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">
+              WoMakersCode
+            </h3>
+            <p class="text-base text-slate-700 leading-relaxed mb-6">
+              Cursos, bootcamps, mentorias e networking em programação, dados, inteligência artificial e cloud.
+            </p>
+          </div>
+          <a
+            href="https://www.womakerscode.org/programas#anchor-bootcamps"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 w-full bg-brand-lilac hover:bg-brand-purple text-brand-purpleDark hover:text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+          >
+            <span>Conhecer comunidade</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </article>
+
+        <!-- Card 2: PrograMaria -->
+        <article data-tags="programacao" class="comunidade-card card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-pinkDark to-brand-purple text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="terminal" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-pink-100 text-brand-pinkDark font-semibold text-sm">
+                Programação
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">
+              PrograMaria
+            </h3>
+            <p class="text-base text-slate-700 leading-relaxed mb-6">
+              Formação em programação, eventos e oportunidades para mulheres.
+            </p>
+          </div>
+          <a
+            href="https://www.programaria.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 w-full bg-brand-lilac hover:bg-brand-purple text-brand-purpleDark hover:text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+          >
+            <span>Conhecer comunidade</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </article>
+
+        <!-- Card 3: Mulheres em IA -->
+        <article data-tags="ia" class="comunidade-card card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-blueVibrant to-brand-purple text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="cpu" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-blue-100 text-brand-blue font-semibold text-sm">
+                Inteligência Artificial
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">
+              Mulheres em IA
+            </h3>
+            <p class="text-base text-slate-700 leading-relaxed mb-6">
+              Comunidade de troca de conhecimentos, colaboração e desenvolvimento na área de Inteligência Artificial.
+            </p>
+          </div>
+          <a
+            href="https://mulheres-em-ia.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 w-full bg-brand-lilac hover:bg-brand-purple text-brand-purpleDark hover:text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+          >
+            <span>Conhecer comunidade</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </article>
+
+        <!-- Card 4: Mulheres em Dados -->
+        <article data-tags="dados" class="comunidade-card card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-blue to-teal-500 text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-brand-blue font-semibold text-sm">
+                Ciência de Dados
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">
+              Mulheres em Dados
+            </h3>
+            <p class="text-base text-slate-700 leading-relaxed mb-6">
+              Comunidade para mulheres que atuam ou desejam ingressar na área de dados.
+            </p>
+          </div>
+          <a
+            href="https://www.mulheresemdados.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 w-full bg-brand-lilac hover:bg-brand-purple text-brand-purpleDark hover:text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+          >
+            <span>Conhecer comunidade</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </article>
+
+        <!-- Card 5: WOMCY — Cybersecurity -->
+        <article data-tags="seguranca" class="comunidade-card card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-purpleDark to-brand-pinkDark text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="shield" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-brand-purpleDark font-semibold text-sm">
+                Cibersegurança
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">
+              WOMCY — Cybersecurity
+            </h3>
+            <p class="text-base text-slate-700 leading-relaxed mb-6">
+              Comunidade dedicada à inclusão e ao desenvolvimento de mulheres na área de cibersegurança.
+            </p>
+          </div>
+          <a
+            href="https://womcy.org/pt/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 w-full bg-brand-lilac hover:bg-brand-purple text-brand-purpleDark hover:text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+          >
+            <span>Conhecer comunidade</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEÇÃO 2 — BOOTCAMPS E PROGRAMAS DE FORMAÇÃO
+         ========================================================= -->
+    <section id="bootcamps" class="py-16 sm:py-24 bg-brand-lilacLight border-y border-purple-100 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-brand-blue font-bold text-sm sm:text-base mb-4">
+            <i data-lucide="laptop-2" class="w-5 h-5"></i>
+            <span>SEÇÃO 2 • PRÁTICA E MERCADO</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-purpleDark mb-4">
+            Bootcamps e programas de formação
+          </h2>
+          <p class="text-lg text-slate-700 leading-relaxed">
+            Oportunidades de capacitação, desenvolvimento de projetos e aproximação com o mercado de trabalho.
+          </p>
+        </div>
+
+        <!-- Grid de Bootcamps e Programas de Formação -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-10">
+          
+          <!-- 1. ADA -->
+          <article class="card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-13 h-13 w-14 h-14 rounded-2xl bg-purple-100 text-brand-purple flex items-center justify-center mb-5">
+                <i data-lucide="code" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">ADA</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-6">
+                Programas de formação e oportunidades de desenvolvimento profissional.
+              </p>
+            </div>
+            <a
+              href="https://ada.tech/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+            >
+              <span>Acessar ADA</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- 2. DIO -->
+          <article class="card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-blueVibrant flex items-center justify-center mb-5">
+                <i data-lucide="rocket" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">DIO</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-6">
+                Bootcamps, desafios práticos, projetos e mentorias em tecnologia.
+              </p>
+            </div>
+            <a
+              href="https://www.dio.me/bootcamp"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+            >
+              <span>Acessar DIO</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- 3. EY Empodera -->
+          <article class="card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5">
+                <i data-lucide="briefcase" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">EY Empodera</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-6">
+                Programa de capacitação e desenvolvimento profissional.
+              </p>
+            </div>
+            <a
+              href="https://www.ey.com/pt_br/careers/ey-empodera"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+            >
+              <span>Acessar EY Empodera</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- 4. SoulCode -->
+          <article class="card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-sky-100 text-brand-blue flex items-center justify-center mb-5">
+                <i data-lucide="award" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">SoulCode</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-6">
+                Formação profissional, bootcamps e oportunidades de bolsas.
+              </p>
+            </div>
+            <a
+              href="https://soulcode.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+            >
+              <span>Acessar SoulCode</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- 5. Escola Atlântico -->
+          <article class="card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-pink-100 text-brand-pinkDark flex items-center justify-center mb-5">
+                <i data-lucide="layers" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">Escola Atlântico</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-6">
+                Programas de formação e bootcamps em tecnologia.
+              </p>
+            </div>
+            <a
+              href="https://lp.atlanticoavanti.com.br/bootcamp/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+            >
+              <span>Acessar Escola Atlântico</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- 6. Growdev -->
+          <article class="card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+                <i data-lucide="trending-up" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">Growdev</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-6">
+                Trilhas de formação, projetos práticos e desenvolvimento de competências para o mercado de tecnologia.
+              </p>
+            </div>
+            <a
+              href="https://www.plataforma.growdev.com.br/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+            >
+              <span>Acessar Growdev</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- 7. Campinho Digital -->
+          <article class="card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-purple-100 text-brand-purple flex items-center justify-center mb-5">
+                <i data-lucide="laptop" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">Campinho Digital</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-6">
+                Formação gratuita em tecnologia, programação e habilidades digitais com foco em empregabilidade e inclusão produtiva.
+              </p>
+            </div>
+            <a
+              href="https://www.campinhodigital.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+            >
+              <span>Acessar programa</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- 8. Escola da Nuvem -->
+          <article class="card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-sky-100 text-brand-blue flex items-center justify-center mb-5">
+                <i data-lucide="cloud" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">Escola da Nuvem</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-6">
+                Capacitação gratuita em computação em nuvem (Cloud Computing) e preparação para certificações e oportunidades no mercado de tecnologia.
+              </p>
+            </div>
+            <a
+              href="https://mkt.escoladanuvem.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+            >
+              <span>Acessar programa</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- 9. Generation Brasil -->
+          <article class="card-rounded bg-white p-7 border border-purple-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-pink-100 text-brand-pinkDark flex items-center justify-center">
+                  <i data-lucide="sparkles" class="w-7 h-7"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-pink-100 text-brand-pinkDark font-semibold text-sm">
+                  Empregabilidade & Tech
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-brand-purpleDark mb-3">Generation Brasil</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-6">
+                Programas intensivos e gratuitos de formação prática em tecnologia e desenvolvimento profissional para jovens ingressarem no mercado.
+              </p>
+            </div>
+            <a
+              href="https://brazil.generation.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold text-base px-5 py-3.5 rounded-xl transition-colors"
+            >
+              <span>Acessar programa</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+        </div>
+
+        <!-- Box de Aviso em Destaque -->
+        <div role="note" class="card-rounded bg-amber-50 border-2 border-brand-yellow p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-purpleDark flex items-center justify-center shrink-0">
+            <i data-lucide="info" class="w-6 h-6"></i>
+          </div>
+          <p class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed">
+            A disponibilidade de vagas, bolsas e programas gratuitos depende de cada edição. Consulte os regulamentos e requisitos antes de se inscrever.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEÇÃO 3 — FACULDADES, BOLSAS E ACESSO AO ENSINO SUPERIOR
+         ========================================================= -->
+    <section id="ensino-superior" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
+      <div class="max-w-3xl mb-12">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 text-brand-purpleDark font-bold text-sm sm:text-base mb-4">
+          <i data-lucide="landmark" class="w-5 h-5"></i>
+          <span>SEÇÃO 3 • GRADUAÇÃO E PESQUISA</span>
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-purpleDark mb-4">
+          Faculdades, bolsas e acesso ao ensino superior
+        </h2>
+        <p class="text-lg text-slate-700 leading-relaxed">
+          Caminhos para continuar seus estudos, conquistar bolsas de estudo e participar de projetos acadêmicos.
+        </p>
+      </div>
+
+      <!-- Dois cards principais lado a lado -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Card 1: Educafro -->
+        <article class="card-rounded bg-white p-8 border border-purple-100 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-purple to-brand-blue text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+              </div>
+              <div>
+                <span class="text-sm font-bold uppercase tracking-wider text-brand-pinkDark">Inclusão Educacional</span>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purpleDark">Educafro</h3>
+              </div>
+            </div>
+
+            <p class="text-lg text-slate-700 leading-relaxed mb-6">
+              Iniciativa de inclusão educacional que promove oportunidades de acesso ao ensino superior e bolsas de estudo.
+            </p>
+
+            <div class="bg-brand-lilacLight rounded-2xl p-5 mb-8 border border-purple-100">
+              <p class="text-base text-slate-700 font-medium flex items-start gap-3">
+                <i data-lucide="check-circle" class="w-5 h-5 text-brand-purple shrink-0 mt-1"></i>
+                <span>Apoio voltado à democratização do acesso à universidade e orientação para estudantes.</span>
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://site.educafro.org.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold text-base sm:text-lg px-6 py-4 rounded-xl shadow-sm transition-colors"
+          >
+            <span>Acessar Educafro</span>
+            <i data-lucide="external-link" class="w-5 h-5"></i>
+          </a>
+        </article>
+
+        <!-- Card 2: Universidades Públicas e Institutos Federais -->
+        <article class="card-rounded bg-white p-8 border border-purple-100 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-blue to-brand-purpleDark text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i data-lucide="building-2" class="w-8 h-8"></i>
+              </div>
+              <div>
+                <span class="text-sm font-bold uppercase tracking-wider text-brand-blue">Ensino Público e Gratuito</span>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purpleDark">Universidades públicas</h3>
+              </div>
+            </div>
+
+            <p class="text-base sm:text-lg text-slate-700 leading-relaxed mb-5">
+              Acompanhe regularmente os sites oficiais das universidades públicas e institutos federais. Além do ingresso gratuito, essas instituições oferecem diversas oportunidades durante a graduação:
+            </p>
+
+            <!-- Tags/Ícones das oportunidades -->
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              <li class="flex items-center gap-2.5 bg-purple-50 text-brand-purpleDark font-semibold text-base px-3.5 py-2.5 rounded-xl">
+                <i data-lucide="microscope" class="w-5 h-5 text-brand-purple shrink-0"></i>
+                <span>Bolsas de iniciação científica</span>
+              </li>
+              <li class="flex items-center gap-2.5 bg-pink-50 text-brand-purpleDark font-semibold text-base px-3.5 py-2.5 rounded-xl">
+                <i data-lucide="handshake" class="w-5 h-5 text-brand-pinkDark shrink-0"></i>
+                <span>Projetos de extensão</span>
+              </li>
+              <li class="flex items-center gap-2.5 bg-blue-50 text-brand-purpleDark font-semibold text-base px-3.5 py-2.5 rounded-xl">
+                <i data-lucide="book-open-check" class="w-5 h-5 text-brand-blue shrink-0"></i>
+                <span>Monitorias</span>
+              </li>
+              <li class="flex items-center gap-2.5 bg-amber-50 text-brand-purpleDark font-semibold text-base px-3.5 py-2.5 rounded-xl">
+                <i data-lucide="heart-handshake" class="w-5 h-5 text-amber-600 shrink-0"></i>
+                <span>Auxílio e permanência estudantil</span>
+              </li>
+              <li class="flex items-center gap-2.5 bg-purple-50 text-brand-purpleDark font-semibold text-base px-3.5 py-2.5 rounded-xl">
+                <i data-lucide="users-round" class="w-5 h-5 text-brand-purple shrink-0"></i>
+                <span>Ações afirmativas</span>
+              </li>
+              <li class="flex items-center gap-2.5 bg-sky-50 text-brand-purpleDark font-semibold text-base px-3.5 py-2.5 rounded-xl">
+                <i data-lucide="flask-conical" class="w-5 h-5 text-brand-blue shrink-0"></i>
+                <span>Programas de pesquisa</span>
+              </li>
+            </ul>
+
+            <p class="text-base text-slate-700 font-medium bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6">
+              Consulte diretamente o site oficial da universidade pública ou instituto federal do seu interesse para acompanhar editais e calendários.
+            </p>
+          </div>
+
+          <!-- Botão informativo interativo (abre modal de orientação sem inventar URLs) -->
+          <button
+            type="button"
+            onclick="abrirModalUniversidades()"
+            class="inline-flex items-center justify-center gap-2.5 w-full bg-brand-lilac hover:bg-purple-200 text-brand-purpleDark font-bold text-base sm:text-lg px-6 py-4 rounded-xl transition-colors cursor-pointer text-center"
+          >
+            <i data-lucide="search" class="w-5 h-5 shrink-0"></i>
+            <span>Como acompanhar editais e oportunidades</span>
+          </button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEÇÃO 4 — CURSOS GRATUITOS, BOLSAS E OPORTUNIDADES INTERNACIONAIS
+         ========================================================= -->
+    <section id="cursos-gratuitos" class="py-16 sm:py-24 bg-gradient-to-b from-brand-lilacLight to-white border-t border-purple-100 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 text-brand-blue font-bold text-sm sm:text-base mb-4">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+            <span>SEÇÃO 4 • FORMAÇÃO GLOBAL</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-purpleDark mb-4">
+            Cursos gratuitos, bolsas e oportunidades internacionais
+          </h2>
+          <p class="text-lg text-slate-700 leading-relaxed">
+            Amplie seus conhecimentos com certificações, trilhas online e programas conectados a instituições no Brasil e no mundo.
+          </p>
+        </div>
+
+        <!-- Card de Destaque: Santander Open Academy -->
+        <div class="card-rounded bg-white border-2 border-purple-100 shadow-card overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            
+            <!-- Lado Esquerdo: Conteúdo Principal -->
+            <div class="lg:col-span-8 p-8 sm:p-10">
+              <div class="flex flex-wrap items-center gap-3 mb-5">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-red-50 text-red-700 font-bold text-sm">
+                  <i data-lucide="globe-2" class="w-4 h-4"></i>
+                  Plataforma Internacional
+                </span>
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-100 text-brand-purpleDark font-bold text-sm">
+                  Cursos & Bolsas
+                </span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purpleDark mb-4">
+                Santander Open Academy
+              </h3>
+
+              <p class="text-lg text-slate-700 leading-relaxed mb-8">
+                Uma plataforma que oferece acesso a cursos gratuitos, certificados, bolsas e programas de formação para impulsionar sua trajetória acadêmica e profissional.
+              </p>
+
+              <!-- 4 Destaques Visuais com Ícones -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-brand-lilacLight border border-purple-100">
+                  <div class="w-10 h-10 rounded-xl bg-brand-purple text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="binary" class="w-5 h-5"></i>
+                  </div>
+                  <p class="font-semibold text-base text-slate-800">
+                    Cursos de tecnologia, programação, dados e Inteligência Artificial.
+                  </p>
+                </div>
+
+                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-pink-50/70 border border-pink-100">
+                  <div class="w-10 h-10 rounded-xl bg-brand-pinkDark text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="badge-percent" class="w-5 h-5"></i>
+                  </div>
+                  <p class="font-semibold text-base text-slate-800">
+                    Oportunidades de bolsas.
+                  </p>
+                </div>
+
+                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-sky-50/70 border border-sky-100">
+                  <div class="w-10 h-10 rounded-xl bg-brand-blue text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="building" class="w-5 h-5"></i>
+                  </div>
+                  <p class="font-semibold text-base text-slate-800">
+                    Programas com instituições nacionais e internacionais.
+                  </p>
+                </div>
+
+                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+                  <div class="w-10 h-10 rounded-xl bg-brand-yellowDark text-brand-purpleDark flex items-center justify-center shrink-0">
+                    <i data-lucide="plane" class="w-5 h-5"></i>
+                  </div>
+                  <p class="font-semibold text-base text-slate-800">
+                    Oportunidades de intercâmbio, quando disponíveis nos editais.
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href="https://www.santanderopenacademy.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto bg-gradient-to-r from-brand-purple to-brand-blueVibrant hover:from-brand-purpleDark hover:to-brand-blue text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all"
+              >
+                <span>Acessar Santander Open Academy</span>
+                <i data-lucide="external-link" class="w-5 h-5"></i>
+              </a>
+            </div>
+
+            <!-- Lado Direito: Box Especial "Minha dica" -->
+            <div class="lg:col-span-4 bg-gradient-to-br from-brand-purpleDark via-brand-purple to-brand-pinkDark text-white p-8 sm:p-10 flex flex-col justify-center relative overflow-hidden">
+              <div class="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
+                <i data-lucide="lightbulb" class="w-48 h-48"></i>
+              </div>
+
+              <div class="relative z-10">
+                <div class="inline-flex items-center gap-2 bg-brand-yellow text-brand-purpleDark font-extrabold text-sm sm:text-base px-4 py-1.5 rounded-full mb-5 shadow-sm">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  <span>Minha dica</span>
+                </div>
+
+                <p class="text-lg sm:text-xl font-medium leading-relaxed text-white">
+                  "Minha dica: acompanhe os editais e não tenha medo de se inscrever. Algumas oportunidades são concorridas e podem depender de sorteios ou processos seletivos. Vale a pena tentar!"
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Card de Destaque: MOVER (Movimento pela Equidade Racial) -->
+        <div class="card-rounded bg-white border-2 border-purple-100 shadow-card p-8 sm:p-10 mt-8">
+          <div class="flex flex-wrap items-center gap-3 mb-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-800 font-bold text-sm">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              Equidade Racial & Carreira
+            </span>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-100 text-brand-purpleDark font-bold text-sm">
+              Cursos Gratuitos & Trilhas Tech
+            </span>
+          </div>
+
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purpleDark mb-4">
+            MOVER — Movimento pela Equidade Racial
+          </h3>
+
+          <p class="text-lg text-slate-700 leading-relaxed mb-8">
+            Plataforma de impacto social que oferece cursos gratuitos, capacitação profissional, trilhas de tecnologia e oportunidades de desenvolvimento de carreira para impulsionar novos talentos no mercado de trabalho.
+          </p>
+
+          <!-- Destaques Visuais do MOVER -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-brand-lilacLight border border-purple-100">
+              <div class="w-10 h-10 rounded-xl bg-brand-purple text-white flex items-center justify-center shrink-0">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <p class="font-semibold text-base text-slate-800">
+                Cursos gratuitos online com certificado.
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-pink-50/70 border border-pink-100">
+              <div class="w-10 h-10 rounded-xl bg-brand-pinkDark text-white flex items-center justify-center shrink-0">
+                <i data-lucide="code-2" class="w-5 h-5"></i>
+              </div>
+              <p class="font-semibold text-base text-slate-800">
+                Trilhas de tecnologia e habilidades digitais.
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-sky-50/70 border border-sky-100">
+              <div class="w-10 h-10 rounded-xl bg-brand-blue text-white flex items-center justify-center shrink-0">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <p class="font-semibold text-base text-slate-800">
+                Capacitação profissional e preparação para o mercado.
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+              <div class="w-10 h-10 rounded-xl bg-brand-yellowDark text-brand-purpleDark flex items-center justify-center shrink-0">
+                <i data-lucide="rocket" class="w-5 h-5"></i>
+              </div>
+              <p class="font-semibold text-base text-slate-800">
+                Oportunidades de desenvolvimento de carreira e conexão.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://meu.somosmover.org/convite/4b3333f3f0e4?utm_source=link&utm_medium=convite&utm_campaign=indicacao_mover"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto bg-gradient-to-r from-brand-purple to-brand-pinkDark hover:from-brand-purpleDark hover:to-brand-pink text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all"
+          >
+            <span>Acessar Plataforma MOVER</span>
+            <i data-lucide="external-link" class="w-5 h-5"></i>
+          </a>
+        </div>
+
+        <!-- Grid com SENAI-SP e Senac São Paulo -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+
+          <!-- Card SENAI-SP -->
+          <article class="card-rounded bg-white border-2 border-purple-100 shadow-card p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-blueVibrant flex items-center justify-center">
+                  <i data-lucide="cpu" class="w-7 h-7"></i>
+                </div>
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-blue-100 text-brand-blue font-bold text-sm">
+                  Formação Técnica & Tecnologia
+                </span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purpleDark mb-4">
+                SENAI-SP
+              </h3>
+
+              <p class="text-base sm:text-lg text-slate-700 leading-relaxed mb-8">
+                Cursos gratuitos e formações técnicas em tecnologia da informação, programação, cloud, dados e inovação industrial em São Paulo e EAD.
+              </p>
+            </div>
+
+            <a
+              href="https://www.sp.senai.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 w-full bg-gradient-to-r from-brand-purple to-brand-blueVibrant hover:from-brand-purpleDark hover:to-brand-blue text-white font-bold text-base sm:text-lg px-6 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all"
+            >
+              <span>Acessar cursos</span>
+              <i data-lucide="external-link" class="w-5 h-5"></i>
+            </a>
+          </article>
+
+          <!-- Card Senac São Paulo — Cursos Livres -->
+          <article class="card-rounded bg-white border-2 border-purple-100 shadow-card p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                  <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                </div>
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-800 font-bold text-sm">
+                  Cursos & Bolsas PSG
+                </span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purpleDark mb-4">
+                Senac São Paulo — Cursos Livres
+              </h3>
+
+              <p class="text-base sm:text-lg text-slate-700 leading-relaxed mb-8">
+                Cursos livres em tecnologia, desenvolvimento, dados e design, com opções gratuitas pelo Programa Senac de Gratuidade (PSG).
+              </p>
+            </div>
+
+            <a
+              href="https://www.sp.senac.br/cursos-livres"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 w-full bg-gradient-to-r from-brand-purple to-brand-pinkDark hover:from-brand-purpleDark hover:to-brand-pink text-white font-bold text-base sm:text-lg px-6 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all"
+            >
+              <span>Acessar cursos</span>
+              <i data-lucide="external-link" class="w-5 h-5"></i>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEÇÃO 5 — COMO APROVEITAR ESSAS OPORTUNIDADES?
+         ========================================================= -->
+    <section id="dicas" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 font-bold text-sm sm:text-base mb-4">
+            <i data-lucide="star" class="w-5 h-5"></i>
+            <span>SEÇÃO 5 • PLANO DE AÇÃO</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-purpleDark mb-3">
+            Como aproveitar essas oportunidades?
+          </h2>
+          <p class="text-lg text-slate-700 leading-relaxed">
+            Marque cada passo conforme você for colocando em prática no seu dia a dia:
+          </p>
+        </div>
+
+        <!-- Barra de progresso interativa com espaçamento corrigido -->
+        <div class="bg-white px-5 py-4 rounded-2xl border border-purple-100 shadow-sm min-w-[270px] sm:min-w-[310px]">
+          <div class="flex items-center justify-between gap-4 text-sm font-bold mb-2">
+            <span class="text-slate-700">Seu progresso</span>
+            <div class="flex items-center gap-2.5">
+              <span id="progresso-texto" class="text-brand-purpleDark">0 de 6 concluídos</span>
+              <button
+                id="btn-resetar-checklist"
+                type="button"
+                onclick="resetarChecklist()"
+                class="hidden text-xs font-semibold text-slate-500 hover:text-brand-pinkDark underline cursor-pointer"
+                title="Desmarcar todos os itens"
+              >
+                Resetar
+              </button>
+            </div>
+          </div>
+          <div class="w-full h-3 bg-purple-100 rounded-full overflow-hidden">
+            <div id="progresso-barra" class="h-full bg-gradient-to-r from-brand-purple via-brand-pink to-brand-yellow rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid com as 6 Dicas Interativas (todas começam desmarcadas) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Dica 1 -->
+        <div
+          role="button"
+          tabindex="0"
+          aria-pressed="false"
+          data-step="1"
+          class="dica-card group card-rounded bg-white p-7 border-2 border-purple-100 hover:border-purple-300 shadow-card transition-all cursor-pointer select-none flex flex-col justify-between"
+        >
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <span class="w-11 h-11 rounded-2xl bg-brand-purple text-white font-display font-extrabold text-xl flex items-center justify-center">
+              1
+            </span>
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="linkedin" class="w-6 h-6 text-brand-blue"></i>
+              <span class="check-indicator w-7 h-7 rounded-lg border-2 border-purple-300 flex items-center justify-center transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-white hidden"></i>
+              </span>
+            </div>
+          </div>
+          <p class="font-display font-bold text-lg sm:text-xl text-brand-purpleDark leading-snug">
+            Crie um LinkedIn e mantenha seu perfil atualizado.
+          </p>
+        </div>
+
+        <!-- Dica 2 -->
+        <div
+          role="button"
+          tabindex="0"
+          aria-pressed="false"
+          data-step="2"
+          class="dica-card group card-rounded bg-white p-7 border-2 border-purple-100 hover:border-purple-300 shadow-card transition-all cursor-pointer select-none flex flex-col justify-between"
+        >
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <span class="w-11 h-11 rounded-2xl bg-brand-pinkDark text-white font-display font-extrabold text-xl flex items-center justify-center">
+              2
+            </span>
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="git-branch" class="w-6 h-6 text-slate-800"></i>
+              <span class="check-indicator w-7 h-7 rounded-lg border-2 border-purple-300 flex items-center justify-center transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-white hidden"></i>
+              </span>
+            </div>
+          </div>
+          <p class="font-display font-bold text-lg sm:text-xl text-brand-purpleDark leading-snug">
+            Monte um GitHub para publicar seus projetos.
+          </p>
+        </div>
+
+        <!-- Dica 3 -->
+        <div
+          role="button"
+          tabindex="0"
+          aria-pressed="false"
+          data-step="3"
+          class="dica-card group card-rounded bg-white p-7 border-2 border-purple-100 hover:border-purple-300 shadow-card transition-all cursor-pointer select-none flex flex-col justify-between"
+        >
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <span class="w-11 h-11 rounded-2xl bg-brand-blue text-white font-display font-extrabold text-xl flex items-center justify-center">
+              3
+            </span>
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="users" class="w-6 h-6 text-brand-purple"></i>
+              <span class="check-indicator w-7 h-7 rounded-lg border-2 border-purple-300 flex items-center justify-center transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-white hidden"></i>
+              </span>
+            </div>
+          </div>
+          <p class="font-display font-bold text-lg sm:text-xl text-brand-purpleDark leading-snug">
+            Participe de comunidades e eventos.
+          </p>
+        </div>
+
+        <!-- Dica 4 -->
+        <div
+          role="button"
+          tabindex="0"
+          aria-pressed="false"
+          data-step="4"
+          class="dica-card group card-rounded bg-white p-7 border-2 border-purple-100 hover:border-purple-300 shadow-card transition-all cursor-pointer select-none flex flex-col justify-between"
+        >
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <span class="w-11 h-11 rounded-2xl bg-brand-purpleDark text-white font-display font-extrabold text-xl flex items-center justify-center">
+              4
+            </span>
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="folder-git-2" class="w-6 h-6 text-brand-pinkDark"></i>
+              <span class="check-indicator w-7 h-7 rounded-lg border-2 border-purple-300 flex items-center justify-center transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-white hidden"></i>
+              </span>
+            </div>
+          </div>
+          <p class="font-display font-bold text-lg sm:text-xl text-brand-purpleDark leading-snug">
+            Faça cursos e desenvolva projetos práticos.
+          </p>
+        </div>
+
+        <!-- Dica 5 -->
+        <div
+          role="button"
+          tabindex="0"
+          aria-pressed="false"
+          data-step="5"
+          class="dica-card group card-rounded bg-white p-7 border-2 border-purple-100 hover:border-purple-300 shadow-card transition-all cursor-pointer select-none flex flex-col justify-between"
+        >
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <span class="w-11 h-11 rounded-2xl bg-brand-blueVibrant text-white font-display font-extrabold text-xl flex items-center justify-center">
+              5
+            </span>
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="send" class="w-6 h-6 text-brand-blue"></i>
+              <span class="check-indicator w-7 h-7 rounded-lg border-2 border-purple-300 flex items-center justify-center transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-white hidden"></i>
+              </span>
+            </div>
+          </div>
+          <p class="font-display font-bold text-lg sm:text-xl text-brand-purpleDark leading-snug">
+            Candidate-se a bolsas, bootcamps e programas de formação.
+          </p>
+        </div>
+
+        <!-- Dica 6 -->
+        <div
+          role="button"
+          tabindex="0"
+          aria-pressed="false"
+          data-step="6"
+          class="dica-card group card-rounded bg-white p-7 border-2 border-purple-100 hover:border-purple-300 shadow-card transition-all cursor-pointer select-none flex flex-col justify-between"
+        >
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <span class="w-11 h-11 rounded-2xl bg-brand-yellow text-brand-purpleDark font-display font-extrabold text-xl flex items-center justify-center">
+              6
+            </span>
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="trophy" class="w-6 h-6 text-amber-500"></i>
+              <span class="check-indicator w-7 h-7 rounded-lg border-2 border-purple-300 flex items-center justify-center transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-white hidden"></i>
+              </span>
+            </div>
+          </div>
+          <p class="font-display font-bold text-lg sm:text-xl text-brand-purpleDark leading-snug">
+            Não desanime quando não for selecionado. Continue tentando!
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MENSAGEM FINAL DE INSPIRAÇÃO
+         ========================================================= -->
+    <section aria-labelledby="titulo-mensagem-final" class="final-banner-gradient text-white py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <!-- Elementos decorativos sutis -->
+      <div class="absolute top-10 left-10 w-32 h-32 rounded-full bg-brand-yellow/10 blur-2xl pointer-events-none"></div>
+      <div class="absolute bottom-10 right-10 w-44 h-44 rounded-full bg-brand-pink/20 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-white/10 backdrop-blur-sm border border-white/20 text-brand-yellow mb-8 shadow-lg">
+          <i data-lucide="sparkles" class="w-8 h-8"></i>
+        </div>
+
+        <h2 id="titulo-mensagem-final" class="font-display font-extrabold text-3xl sm:text-5xl leading-tight mb-6">
+          "Você não precisa ter todas as respostas agora. Precisa ter coragem para começar."
+        </h2>
+
+        <p class="text-lg sm:text-2xl text-purple-100 font-medium leading-relaxed max-w-3xl mx-auto mb-10">
+          Conheça pessoas, aproveite as oportunidades, compartilhe conhecimento e construa seu próprio caminho.
+        </p>
+
+        <!-- Destaque Final em Amarelo -->
+        <div class="inline-block bg-brand-yellow text-brand-purpleDark font-display font-extrabold text-xl sm:text-2xl px-8 py-4 rounded-2xl shadow-xl mb-12 transform -rotate-1 hover:rotate-0 transition-transform">
+          O mercado de tecnologia também precisa de você!
+        </div>
+
+        <!-- Frase diferencial inferior -->
+        <div class="max-w-3xl mx-auto bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 text-center">
+          <p class="text-base sm:text-lg text-white font-medium leading-relaxed">
+            "Uma oportunidade pode mudar uma trajetória. Compartilhe este guia com alguém que também precisa conhecer esses caminhos."
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-[#240046] text-purple-100 py-10 px-4 sm:px-6 lg:px-8 border-t border-purple-900">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <span class="font-display font-extrabold text-xl text-white">Rosi Xistulino</span>
+        <span class="text-purple-400" aria-hidden="true">|</span>
+        <p class="text-base font-medium text-purple-100">
+          Material de apoio aos estudantes.
+        </p>
+      </div>
+      <p class="text-sm sm:text-base text-purple-200 font-medium">
+        Juntas e juntos, podemos ir mais longe!
+      </p>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE VOLTAR AO TOPO -->
+  <button
+    id="btn-voltar-topo"
+    type="button"
+    onclick="voltarAoTopo()"
+    aria-label="Voltar ao topo da página"
+    class="fixed bottom-6 right-6 z-40 w-13 h-13 p-3.5 rounded-2xl bg-brand-purple hover:bg-brand-pinkDark text-white shadow-xl border-2 border-white/20 opacity-0 pointer-events-none translate-y-4 transition-all duration-300 cursor-pointer"
+  >
+    <i data-lucide="arrow-up" class="w-6 h-6"></i>
+  </button>
+
+  <!-- MODAL INFORMATIVO PARA UNIVERSIDADES PÚBLICAS (SEM INVENTAR LINKS) -->
+  <div
+    id="modal-universidades"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-titulo"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto"
+  >
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-purple-100 relative my-auto">
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center">
+            <i data-lucide="landmark" class="w-6 h-6"></i>
+          </div>
+          <h3 id="modal-titulo" class="font-display font-extrabold text-xl sm:text-2xl text-brand-purpleDark">
+            Dicas de busca em sites oficiais
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="fecharModalUniversidades()"
+          aria-label="Fechar janela de orientação"
+          class="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+        >
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-base text-slate-700 leading-relaxed mb-6">
+        <p>
+          Ao acessar o portal oficial da universidade pública ou instituto federal da sua região, procure pelas seções:
+        </p>
+        <ul class="space-y-2.5 bg-brand-lilacLight p-4 rounded-2xl border border-purple-100">
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="check" class="w-5 h-5 text-brand-purple shrink-0 mt-0.5"></i>
+            <span><strong>Ingresso / Vestibular / Processo Seletivo:</strong> calendários, isenção de taxa e ações afirmativas.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="check" class="w-5 h-5 text-brand-purple shrink-0 mt-0.5"></i>
+            <span><strong>Pró-Reitoria de Graduação ou Pesquisa:</strong> editais de iniciação científica e monitoria.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="check" class="w-5 h-5 text-brand-purple shrink-0 mt-0.5"></i>
+            <span><strong>Assistência Estudantil / Extensão:</strong> auxílios de permanência e projetos abertos à comunidade.</span>
+          </li>
+        </ul>
+      </div>
+
+      <button
+        type="button"
+        onclick="fecharModalUniversidades()"
+        class="w-full bg-brand-purple hover:bg-brand-purpleDark text-white font-bold text-base py-3.5 rounded-xl transition-colors cursor-pointer"
+      >
+        Entendi!
+      </button>
+    </div>
+  </div>
+
+  <!-- SCRIPTS DE INTERATIVIDADE -->
+  <script>
+    // Inicializa os ícones Lucide
+    lucide.createIcons();
+
+    // 1. Menu Mobile
+    const btnMenuMobile = document.getElementById('btn-menu-mobile');
+    const menuMobile = document.getElementById('menu-mobile');
+    const iconOpen = document.getElementById('icon-menu-open');
+    const iconClose = document.getElementById('icon-menu-close');
+
+    btnMenuMobile.addEventListener('click', () => {
+      const isExpanded = btnMenuMobile.getAttribute('aria-expanded') === 'true';
+      btnMenuMobile.setAttribute('aria-expanded', String(!isExpanded));
+      menuMobile.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    // Fecha o menu mobile ao clicar em qualquer link
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        btnMenuMobile.setAttribute('aria-expanded', 'false');
+        menuMobile.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Filtro de Comunidades (Seção 1)
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const comunidadeCards = document.querySelectorAll('.comunidade-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedFilter = btn.getAttribute('data-filter');
+
+        // Atualiza visual dos botões
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-brand-purple', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-purple-200');
+        });
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-purple-200');
+        btn.classList.add('bg-brand-purple', 'text-white', 'shadow-sm');
+
+        // Filtra os cards
+        comunidadeCards.forEach(card => {
+          const tags = card.getAttribute('data-tags') || '';
+          if (selectedFilter === 'todas' || tags.includes(selectedFilter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. Checklist Interativo com LocalStorage (Seção 5)
+    const STORAGE_KEY = 'etec_tech_guide_checklist_v2';
+    const dicaCards = document.querySelectorAll('.dica-card');
+    const progressoTexto = document.getElementById('progresso-texto');
+    const progressoBarra = document.getElementById('progresso-barra');
+    const btnResetarChecklist = document.getElementById('btn-resetar-checklist');
+
+    let completedSteps = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          completedSteps = parsed.map(String);
+        }
+      }
+    } catch (e) {
+      completedSteps = [];
+    }
+
+    function atualizarChecklistUI() {
+      dicaCards.forEach(card => {
+        const step = String(card.getAttribute('data-step'));
+        const indicator = card.querySelector('.check-indicator');
+        const checkIcon = indicator.querySelector('svg') || indicator.querySelector('i');
+        const isDone = completedSteps.includes(step);
+
+        card.setAttribute('aria-pressed', String(isDone));
+        if (isDone) {
+          card.classList.remove('border-purple-100', 'bg-white');
+          card.classList.add('border-brand-purple', 'bg-brand-lilacLight');
+          indicator.classList.remove('border-purple-300');
+          indicator.classList.add('bg-brand-purple', 'border-brand-purple');
+          if (checkIcon) checkIcon.classList.remove('hidden');
+        } else {
+          card.classList.add('border-purple-100', 'bg-white');
+          card.classList.remove('border-brand-purple', 'bg-brand-lilacLight');
+          indicator.classList.add('border-purple-300');
+          indicator.classList.remove('bg-brand-purple', 'border-brand-purple');
+          if (checkIcon) checkIcon.classList.add('hidden');
+        }
+      });
+
+      const total = dicaCards.length;
+      const count = completedSteps.length;
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+      progressoTexto.textContent = `${count} de ${total} concluídos`;
+      progressoBarra.style.width = `${pct}%`;
+
+      if (btnResetarChecklist) {
+        if (count > 0) {
+          btnResetarChecklist.classList.remove('hidden');
+        } else {
+          btnResetarChecklist.classList.add('hidden');
+        }
+      }
+    }
+
+    function toggleStep(step) {
+      const stepStr = String(step);
+      if (completedSteps.includes(stepStr)) {
+        completedSteps = completedSteps.filter(s => s !== stepStr);
+      } else {
+        completedSteps.push(stepStr);
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(completedSteps));
+      } catch (e) {}
+      atualizarChecklistUI();
+    }
+
+    function resetarChecklist() {
+      completedSteps = [];
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      atualizarChecklistUI();
+    }
+
+    dicaCards.forEach(card => {
+      const step = card.getAttribute('data-step');
+      card.addEventListener('click', () => toggleStep(step));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleStep(step);
+        }
+      });
+    });
+
+    atualizarChecklistUI();
+
+    // 4. Botão Voltar ao Topo
+    const btnVoltarTopo = document.getElementById('btn-voltar-topo');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 450) {
+        btnVoltarTopo.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        btnVoltarTopo.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        btnVoltarTopo.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        btnVoltarTopo.classList.remove('opacity-100', 'translate-y-0');
+      }
+    });
+
+    function voltarAoTopo() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 5. Modal Universidades Públicas
+    const modalUniversidades = document.getElementById('modal-universidades');
+
+    function abrirModalUniversidades() {
+      modalUniversidades.classList.remove('hidden');
+      modalUniversidades.classList.add('flex');
+    }
+
+    function fecharModalUniversidades() {
+      modalUniversidades.classList.add('hidden');
+      modalUniversidades.classList.remove('flex');
+    }
+
+    modalUniversidades.addEventListener('click', (e) => {
+      if (e.target === modalUniversidades) {
+        fecharModalUniversidades();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modalUniversidades.classList.contains('hidden')) {
+        fecharModalUniversidades();
+      }
+    });
+  </script>
+</body>
+</html>
